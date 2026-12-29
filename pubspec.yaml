@@ -1,0 +1,28 @@
+name: in_app_upgrade
+description: Checks the App Store / Google Play for a newer version and opens the store page, with one API for iOS and Android.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+  flutter: ">=3.24.0"
+
+# 依赖尽量少、范围尽量宽，避免与接入 App 的版本冲突。
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.0.0
+
+dev_dependencies:
+  flutter_lints: any
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.mmeett.in_app_upgrade
+        pluginClass: InAppUpgradePlugin
+      ios:
+        pluginClass: InAppUpgradePlugin
